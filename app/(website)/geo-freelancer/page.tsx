@@ -821,7 +821,7 @@ export default function GeoFreelancer() {
 
               <div className="v2-fall-bild">
                 <Image
-                  src="/bilder/referenzen/Rezension-Hero-SHS.webp"
+                  src="/bilder/referenzen/Rezension-Hero-SHS-neu.webp"
                   alt="Startseite des Onlineshops von SHS Spürhundesport"
                   width={1670}
                   height={912}

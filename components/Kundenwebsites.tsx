@@ -14,7 +14,7 @@ import Image from 'next/image'
  */
 const projekte = [
   {
-    bild: '/bilder/referenzen/Rezension-Hero-SHS.webp',
+    bild: '/bilder/referenzen/Rezension-Hero-SHS-neu.webp',
     name: 'SHS Spürhundesport',
     stack: [{ name: 'Shopify', logo: 'shopify' }],
     href: '',

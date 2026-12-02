@@ -4,6 +4,7 @@ import Kundenwebsites from '@/components/Kundenwebsites'
 import AblaufStapel from '@/components/AblaufStapel'
 import KontaktBuchung from '@/components/KontaktBuchung'
 import BlogVorschau from '@/components/BlogVorschau'
+import NewsStreifen, { ANZAHL_NEWS } from '@/components/NewsStreifen'
 import V2Footer from '@/components/V2Footer'
 
 /**
@@ -76,7 +77,8 @@ const REDESIGN_PUNKTE = [
   },
 ]
 
-/* Der Streifen unter dem Hero: warum ein Freelancer und keine Agentur. */
+/* Ersatz für den News-Streifen, falls der Hub nicht erreichbar ist:
+   warum ein Freelancer und keine Agentur. */
 const VORTEILE = [
   { titel: 'Direkter Draht', text: 'Du sprichst mit dem, der auch baut. Kein Account-Manager dazwischen.' },
   { titel: 'Feste Preise', text: 'Klare Pakete statt Agenturstunden. Du weißt vorher, was es kostet.' },
@@ -151,8 +153,8 @@ export default function Startseite() {
           </div>
         </section>
 
-        <div className="v2-streifen">
-          <div className="wrap">
+        <NewsStreifen
+          ersatz={
             <ul className="v2-streifen-liste">
               {VORTEILE.map((v) => (
                 <li key={v.titel}>
@@ -161,8 +163,8 @@ export default function Startseite() {
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
+          }
+        />
       </div>
 
       {/* Ergebnisse – Überschrift und Zahlen folgen, vorerst die Belege:
@@ -459,7 +461,7 @@ export default function Startseite() {
 
               <div className="v2-fall-bild">
                 <Image
-                  src="/bilder/referenzen/Rezension-Hero-SHS.webp"
+                  src="/bilder/referenzen/Rezension-Hero-SHS-neu.webp"
                   alt="Startseite des Onlineshops von SHS Spürhundesport"
                   width={1670}
                   height={912}
@@ -651,7 +653,8 @@ export default function Startseite() {
 
       {/* Die drei neuesten Blogbeiträge, vor dem Kontakt als letzter
           Beleg: Hier schreibt jemand, der sich auskennt. */}
-      <BlogVorschau />
+      {/* Die neuesten Beiträge stehen schon im Streifen oben – hier die nächsten. */}
+      <BlogVorschau ab={ANZAHL_NEWS} />
 
       <KontaktBuchung />
 

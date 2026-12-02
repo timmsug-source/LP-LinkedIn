@@ -7,7 +7,8 @@ import { getBeitraege } from '@/lib/hub/blog'
  * Die Karten sind dieselben wie in der Blog-Übersicht (`.v2-bl-karte`), nur
  * mit h3 statt h2, weil sie hier unter der Abschnittsüberschrift stehen.
  * Gibt es keine Beiträge (oder ist der Hub nicht erreichbar), fällt der
- * Abschnitt ganz weg statt leer dazustehen.
+ * Abschnitt ganz weg statt leer dazustehen. Mit `ab` überspringt die Vorschau
+ * Beiträge, die auf der Seite schon anderswo stehen (News-Streifen).
  */
 const ANZAHL = 3
 
@@ -21,8 +22,8 @@ function Pfeil() {
   )
 }
 
-export default async function BlogVorschau() {
-  const posts = (await getBeitraege()).slice(0, ANZAHL)
+export default async function BlogVorschau({ ab = 0 }: { ab?: number }) {
+  const posts = (await getBeitraege()).slice(ab, ab + ANZAHL)
   if (posts.length === 0) return null
 
   return (

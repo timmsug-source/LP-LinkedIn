@@ -2242,6 +2242,61 @@ footer {
   .v2-streifen-liste li { padding-left: 0; border-left: 0; }
 }
 
+/* News-Variante des Streifens: links die Einordnung, rechts drei Beiträge
+   als dezente Karten. Hintergrund wie die übrigen Sektionen; die Kante unter
+   dem Porträt bleibt durch die obere Linie sichtbar. Weniger Innenabstand im
+   Band gleicht das Polster der Karten aus, damit die Höhe gleich bleibt. */
+.v2-streifen--news { background: var(--bg); }
+.v2-news.v2-streifen-liste { padding: 18px 0; gap: 14px; align-items: stretch; }
+.v2-news .v2-news-kopf { align-self: center; padding-right: 12px; }
+.v2-news-punkt {
+  width: 8px; height: 8px; border-radius: 50%; flex: none;
+  background: var(--acc);
+  box-shadow: 0 0 0 4px rgba(var(--acc-rgb), .18);
+}
+.v2-news-kopf .v2-streifen-titel { display: inline-flex; align-items: center; gap: 9px; }
+.v2-news-alle {
+  display: inline-flex; align-items: center; gap: 5px;
+  color: var(--acc); font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.v2-news-alle:hover { color: #fff; }
+
+.v2-news li.v2-news-eintrag {
+  position: relative;
+  padding: 14px 18px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.v2-news li.v2-news-eintrag:hover {
+  border-color: rgba(var(--acc-rgb), .45);
+  background: linear-gradient(180deg, rgba(var(--acc-rgb), .09), rgba(var(--acc-rgb), .02));
+  transform: translateY(-2px);
+}
+.v2-news-meta {
+  font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--acc);
+}
+.v2-news-eintrag .v2-news-titel {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  font-weight: 700; font-size: .95rem; line-height: 1.45; color: #fff; text-decoration: none;
+}
+/* Die ganze Karte ist klickbar, der Link spannt sich über sie. */
+.v2-news-eintrag .v2-news-titel::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+
+@media (max-width: 900px) {
+  /* Zwei Spalten: die Einordnung über die volle Breite, darunter zwei
+     Beiträge; der dritte entfällt, damit das Band nicht zu hoch wird. */
+  .v2-news.v2-streifen-liste { padding: 24px 0; }
+  .v2-news .v2-news-kopf { grid-column: 1 / -1; padding-right: 0; }
+  .v2-news .v2-news-eintrag:nth-child(4) { display: none; }
+}
+@media (max-width: 560px) {
+  .v2-news.v2-streifen-liste { gap: 12px; }
+  .v2-news .v2-news-kopf { margin-bottom: 4px; }
+}
+
 /* Das Porträt ist ein Freisteller. Der Kasten gibt nur Höhe und rechte Kante
    vor – das Bild darin darf breiter sein als der Kasten und nach links über
    ihn hinauslaufen. Genau das ist der Punkt: Die Vorlage ist querformatig

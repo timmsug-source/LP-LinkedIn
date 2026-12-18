@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import Nav from '@/components/Nav'
+import TerminWidget from '@/components/TerminWidget'
 import { globalSchema, BASE_URL } from '@/lib/jsonld'
 
 const font = Plus_Jakarta_Sans({
@@ -75,6 +76,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="page-wrapper">
           {children}
         </main>
+        {/* Termin-Widget unten rechts auf allen Seiten */}
+        <TerminWidget />
         {/* Visueller Editor im Website-Hub: lädt die Brücke nur, wenn die Seite im
             Rahmen des Hubs läuft (siehe CMS-VISUELL.md). Für Besucher passiert hier nichts. */}
         <script

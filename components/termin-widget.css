@@ -1,0 +1,128 @@
+/* Termin-Widget unten rechts (components/TerminWidget.tsx), Präfix tw- */
+
+.tw {
+  position: fixed; right: 24px; bottom: 24px; z-index: 900;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 14px;
+  pointer-events: none;
+}
+.tw > * { pointer-events: auto; }
+
+.tw-karte {
+  width: 360px; max-width: calc(100vw - 32px); padding: 20px 20px 18px;
+  border-radius: 18px; background: #fff; color: #0F172A;
+  box-shadow: 0 0 0 1px rgba(15,23,42,.06), 0 24px 60px rgba(2,6,23,.35);
+  font-size: 14px; line-height: 1.5; text-align: left;
+  transform-origin: bottom right; animation: tw-rein .28s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes tw-rein { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+.tw-karte p { margin: 0; }
+
+.tw-kopf { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.tw-foto { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.tw-name { font-weight: 700; font-size: 15px; line-height: 1.25; }
+.tw-rolle { font-size: 12.5px; color: #64748B; }
+.tw-x {
+  display: grid; place-items: center; width: 30px; height: 30px; margin-left: auto; align-self: flex-start;
+  padding: 0; border: 0; border-radius: 50%; background: transparent; color: #64748B; cursor: pointer;
+}
+.tw-x:hover { background: #F1F5F9; color: #0F172A; }
+
+.tw-titel { margin: 0 0 6px; font-size: 17px; line-height: 1.3; font-weight: 800; color: #0F172A; }
+.tw-text { color: #475569; }
+
+.tw-fakten { display: grid; gap: 6px; margin: 14px 0 16px; padding: 12px 14px; list-style: none; border-radius: 12px; background: #F8FAFC; }
+.tw-fakten li { display: flex; align-items: center; gap: 9px; font-size: 13px; color: #334155; }
+.tw-fakten svg { flex: none; color: #047857; }
+
+.tw-knopf {
+  display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px;
+  padding: 0 16px; border: 0; border-radius: 12px; background: #0F172A; color: #fff;
+  font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.tw-knopf:hover { background: #1E293B; transform: translateY(-1px); }
+.tw-knopf--wa { margin-top: 8px; background: #fff; color: #128C4A; box-shadow: inset 0 0 0 1.5px #25D366; }
+.tw-knopf--wa:hover { background: #F0FDF4; }
+
+.tw :focus-visible, .tw-dialog :focus-visible { outline: 3px solid #00BC7D; outline-offset: 3px; }
+
+.tw-zeile { display: flex; align-items: center; gap: 14px; }
+.tw-ausloeser-rahmen { position: relative; flex: none; }
+.tw-ausloeser {
+  position: relative; display: grid; place-items: center; width: 68px; height: 68px; padding: 0;
+  border: 3px solid #fff; border-radius: 50%; background: #0F172A; color: #fff; cursor: pointer; overflow: hidden;
+  box-shadow: 0 0 0 8px rgba(255,255,255,.08), 0 10px 30px rgba(2,6,23,.4);
+  transition: transform .15s ease;
+}
+.tw-ausloeser:hover { transform: scale(1.05); }
+.tw-ausloeser-foto { width: 100%; height: 100%; object-fit: cover; }
+.tw-punkt {
+  position: absolute; right: 1px; bottom: 3px; width: 16px; height: 16px; border-radius: 50%;
+  background: #22C55E; border: 3px solid #fff; pointer-events: none;
+}
+.tw-punkt--spaeter { background: #94A3B8; }
+/* Pulsierende grüne Ringe um das Foto, nur wenn erreichbar */
+.tw-ausloeser-rahmen--live::before, .tw-ausloeser-rahmen--live::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  border: 1.5px solid rgba(34,197,94,.45); animation: tw-puls 5.5s ease-out infinite;
+}
+.tw-ausloeser-rahmen--live::after { animation-delay: 2.75s; }
+@keyframes tw-puls {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+/* Sprechblase neben dem Foto */
+.tw-teaser { position: relative; animation: tw-rein .3s cubic-bezier(.2,.8,.2,1); }
+.tw-teaser-text {
+  display: block; max-width: 300px; padding: 14px 20px; border: 0; border-radius: 18px;
+  background: #fff; color: #475569; font: inherit; font-size: 14.5px; line-height: 1.45; text-align: left; cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(15,23,42,.06), 0 14px 40px rgba(2,6,23,.3);
+}
+.tw-teaser-text strong { display: block; color: #0F172A; font-weight: 800; }
+.tw-teaser-text:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.tw-teaser-x {
+  position: absolute; top: -8px; left: -8px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
+  border: 0; border-radius: 50%; background: #fff; color: #475569; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(2,6,23,.25); opacity: 0; transition: opacity .15s ease;
+}
+.tw-teaser:hover .tw-teaser-x, .tw-teaser-x:focus-visible { opacity: 1; }
+@media (hover: none) { .tw-teaser-x { opacity: 1; } }
+
+/* Dialog mit eingebetteter Google-Terminbuchung */
+.tw-dialog-hinter {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px;
+  background: rgba(2,6,23,.6); backdrop-filter: blur(3px);
+}
+.tw-dialog {
+  display: flex; flex-direction: column; width: min(1000px, 100%); height: min(760px, 100%);
+  border-radius: 18px; overflow: hidden; background: #fff; color: #0F172A;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+.tw-dialog-kopf { display: flex; align-items: center; gap: 16px; padding: 12px 14px 12px 20px; border-bottom: 1px solid #E2E8F0; }
+.tw-dialog-kopf p { margin: 0; font-weight: 800; font-size: 16px; }
+.tw-dialog-link { margin-left: auto; font-size: 13px; color: #475569; }
+.tw-dialog-kopf .tw-x { margin-left: 0; align-self: center; }
+.tw-dialog-rahmen { position: relative; flex: 1; }
+.tw-dialog-rahmen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tw-laedt { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #64748B; }
+
+/* Blog mobil: Wenn die Buchungsleiste am unteren Rand sichtbar ist, tritt das
+   Widget zurück, damit sich nichts überlagert. */
+body:has(.post-mobil-cta.is-sichtbar) .tw { opacity: 0; visibility: hidden; }
+
+@media (max-width: 640px) {
+  .tw { right: 16px; bottom: 16px; }
+  .tw-ausloeser { width: 58px; height: 58px; }
+  .tw-zeile { gap: 10px; }
+  .tw-teaser-text { max-width: calc(100vw - 110px); padding: 11px 14px; font-size: 13.5px; }
+  .tw-dialog-hinter { padding: 0; }
+  .tw-dialog { width: 100%; height: 100%; border-radius: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-karte, .tw-teaser { animation: none; }
+  .tw-ausloeser-rahmen--live::before, .tw-ausloeser-rahmen--live::after { animation: none; display: none; }
+  .tw-knopf, .tw-ausloeser { transition: none; }
+  .tw-knopf:hover, .tw-ausloeser:hover { transform: none; }
+}

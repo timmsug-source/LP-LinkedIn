@@ -47,7 +47,10 @@ export default function V2Footer({
           <nav className="v2-fu-spalte" aria-label="Mehr">
             <span className="v2-fu-titel">Mehr</span>
             <Link href="/seo-freelancer-langenfeld">SEO Freelancer Langenfeld</Link>
+            <Link href="/seo-fuer-handwerk">SEO fürs Handwerk</Link>
             <Link href="/geo-freelancer">GEO Freelancer</Link>
+            <Link href="/ueber-mich">Über mich</Link>
+            <Link href="/preise">Preise</Link>
             <Link href="/blog">Blog</Link>
           </nav>
 

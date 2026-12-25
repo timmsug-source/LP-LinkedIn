@@ -1,0 +1,636 @@
+/* Shopify-Seite. Alle Klassen mit Präfix sp-, damit nichts mit globals.css kollidiert. */
+
+.sp {
+  /* gleiche Farbe wie die Sektionen, damit an Kanten mit halben Pixeln keine helle Haarlinie durchscheint */
+  background: #0B1424;
+  --sp-navy: #0F172A;
+  --sp-gruen: #00BC7D;
+  --sp-shopify: #95BF47; /* Shopify-Markengrün */
+  --sp-text: #F8FAFC;
+  --sp-fliess: #CBD5E1;
+  --sp-leise: #94A3B8;
+  color: var(--sp-text);
+}
+.sp-wrap { max-width: 1264px; margin: 0 auto; padding: 0 32px; }
+
+/* ── Hero ────────────────────────────────────────────────────────── */
+.sp-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: #000b1b; /* gleiche Farbe wie die linke Bildhälfte */
+}
+/* Das Motiv sitzt in der rechten Bildhälfte. Bild unten rechts verankert und
+   leicht über den Rand geschoben, damit links Platz für den Text bleibt. Oben
+   blendet es in die Hintergrundfarbe aus, deshalb gibt es keine harte Kante. */
+.sp-hero-bg {
+  position: absolute; z-index: -1; right: -4%; bottom: 0;
+  height: clamp(460px, 36vw, 640px); width: auto; max-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
+}
+/* Übergang zur Problem-Sektion: unten in deren Hintergrundfarbe auslaufen */
+.sp-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 200px;
+  z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(11,20,36,0) 0%, rgba(11,20,36,.65) 55%, #0B1424 100%);
+}
+.sp-hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  align-items: center; min-height: clamp(560px, 42vw, 760px); padding: 72px 32px;
+}
+.sp-hero-text { position: relative; max-width: 600px; }
+
+.sp-h1 {
+  margin: 0 0 22px; font-size: clamp(2.25rem, 3.9vw, 3.4rem); line-height: 1.08;
+  letter-spacing: -.03em; font-weight: 800; color: #fff;
+}
+.sp-h1 .sp-gruen { color: var(--sp-gruen); }
+.sp-nobr { white-space: nowrap; }
+.sp-sub { margin: 0 0 32px; max-width: 560px; font-size: 1.1rem; line-height: 1.7; color: var(--sp-fliess); }
+
+.sp-knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+.sp-knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 15px 24px; border-radius: 12px; font-size: .98rem; font-weight: 700;
+  text-decoration: none; transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.sp-knopf:hover { transform: translateY(-1px); }
+.sp-knopf--primaer { background: var(--sp-gruen); color: var(--sp-navy); }
+.sp-knopf--primaer:hover { background: #fff; }
+.sp-knopf--sekundaer { color: #fff; border: 1px solid rgba(255,255,255,.22); }
+.sp-knopf--sekundaer:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.04); }
+.sp :focus-visible { outline: 2px solid var(--sp-gruen); outline-offset: 3px; }
+
+/* ── Preisbalken unter dem Hero ─────────────────────────────────── */
+.sp-eckdaten { position: relative; padding: 40px 0 8px; background: #0B1424; }
+.sp-eckdaten-liste {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0; padding: 0; list-style: none; text-align: center;
+}
+.sp-eckdaten-liste li { position: relative; padding: 8px 20px 6px; }
+.sp-eckdaten-liste li + li { border-left: 1px solid rgba(255,255,255,.1); }
+.sp-eckdaten-liste p { margin: 0; }
+.sp-eckdaten-wert {
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em;
+  color: #fff; white-space: nowrap;
+}
+.sp-eckdaten-titel { margin-top: 12px !important; font-size: 1.12rem; font-weight: 700; color: #fff; }
+.sp-eckdaten-text { margin-top: 6px !important; font-size: .98rem; line-height: 1.5; color: var(--sp-leise); }
+.sp-eckdaten-fuss { margin: 28px 0 0; text-align: center; font-size: .86rem; color: var(--sp-leise); }
+
+/* ── Problem-Sektion ─────────────────────────────────────────────── */
+.sp-probleme { position: relative; overflow: hidden; isolation: isolate; padding: 72px 0 104px; background: #0B1424; }
+/* Hintergrund: feines Raster, das zu den Rändern ausblendet, plus zwei weiche Lichter */
+.sp-probleme::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size: 48px 48px; background-position: center 24px; /* keine Rasterlinie direkt an der Oberkante */
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+}
+.sp-probleme::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(520px 360px at 12% 18%, rgba(0,188,125,.16), transparent 70%),
+    radial-gradient(560px 420px at 90% 66%, rgba(220,38,38,.12), transparent 70%);
+  /* unten weich auslaufen, damit am Übergang zur nächsten Sektion keine Kante entsteht */
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+.sp-kopf { max-width: 760px; margin: 0 auto 56px; text-align: center; }
+.sp-h2 { margin: 0 0 16px; font-size: clamp(1.875rem, 3.1vw, 2.5rem); line-height: 1.15; letter-spacing: -.025em; font-weight: 800; color: #fff; }
+.sp-kopf-sub { margin: 0; font-size: 1.05rem; line-height: 1.7; color: var(--sp-fliess); }
+
+.sp-problem-liste {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+  margin: 0; padding: 0; list-style: none;
+}
+.sp-problem {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 20px;
+  background: #111C2F; border: 1px solid rgba(149,191,71,.32);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.sp-problem:hover { border-color: rgba(149,191,71,.7); box-shadow: 0 18px 40px rgba(149,191,71,.10); transform: translateY(-3px); }
+.sp-problem-bild {
+  position: relative; height: 232px; padding: 22px 22px 0; overflow: hidden;
+  background: radial-gradient(420px 220px at 50% 0%, rgba(0,188,125,.10), transparent 70%), #0E1A2C;
+}
+.sp-problem-text { padding: 24px 26px 28px; }
+.sp-problem-gruppe {
+  display: inline-block; margin-bottom: 10px; padding: 3px 9px; border-radius: 6px;
+  font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: #FCA5A5;
+  background: rgba(220,38,38,.12); border: 1px solid rgba(248,113,113,.25);
+}
+.sp-problem h3 { margin: 0 0 8px; font-size: 1.15rem; line-height: 1.3; color: #fff; }
+.sp-problem p { margin: 0; font-size: .95rem; line-height: 1.65; color: var(--sp-leise); }
+
+.sp-probleme-fuss {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px;
+  margin-top: 56px; text-align: center;
+}
+.sp-probleme-fuss p { margin: 0; font-size: 1.05rem; color: var(--sp-fliess); }
+
+/* Nachgestellte Screenshots */
+.sp-mock {
+  position: relative; height: 100%; overflow: hidden; border-radius: 12px 12px 0 0;
+  background: #fff; color: #0F172A; font-size: .72rem; line-height: 1.4;
+  box-shadow: 0 20px 44px rgba(0,0,0,.45);
+}
+.sp-mock-leiste {
+  display: flex; align-items: center; gap: 8px; padding: 7px 10px;
+  background: #F1F5F9; border-bottom: 1px solid #E2E8F0;
+}
+.sp-mock-punkte { display: flex; gap: 4px; flex: none; }
+.sp-mock-punkte i { width: 7px; height: 7px; border-radius: 50%; background: #CBD5E1; }
+.sp-mock-url {
+  flex: 1; min-width: 0; padding: 3px 8px; border-radius: 5px; background: #fff;
+  font-size: .64rem; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sp-mock-inhalt { position: relative; padding: 12px 14px; }
+.sp-zeile { display: block; height: 6px; border-radius: 3px; background: #E2E8F0; margin-top: 5px; }
+.sp-zeile--70 { width: 70%; }
+.sp-zeile--40 { width: 40%; }
+
+/* Markierungen wie in einem kommentierten Screenshot */
+.sp-markiert { position: absolute; border: 2px dashed #DC2626; border-radius: 8px; pointer-events: none; }
+.sp-hinweis {
+  position: absolute; z-index: 2; padding: 4px 9px; border-radius: 6px; white-space: nowrap;
+  font-size: .66rem; font-weight: 800; color: #fff; background: #DC2626;
+  box-shadow: 0 6px 14px rgba(220,38,38,.35);
+}
+.sp-hinweis--oben { top: -2px; right: 0; }
+.sp-hinweis--unten { bottom: 10px; right: 12px; }
+.sp-hinweis--rechts { top: 10px; right: 10px; }
+
+/* 1 Kategorie */
+.sp-kat-kopf { position: relative; display: flex; align-items: center; gap: 8px; height: 46px; margin-bottom: 10px; }
+.sp-kat-kopf b { font-size: .95rem; }
+.sp-kat-leer { left: 82px; right: 0; top: 26px; height: 22px; }
+.sp-kat-raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.sp-kat-bild { display: block; aspect-ratio: 1; border-radius: 6px; background: #F1EADF; }
+
+/* 2 URLs */
+.sp-url-titel { margin: 0 0 8px; font-size: .8rem; font-weight: 800; }
+.sp-url-liste { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sp-url {
+  display: flex; align-items: center; gap: 7px; padding: 6px 8px; border-radius: 6px;
+  background: #FEF2F2; border: 1px solid #FECACA;
+}
+.sp-url--ok { background: #F0FDF4; border-color: #BBF7D0; }
+.sp-url-punkt { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #DC2626; }
+.sp-url--ok .sp-url-punkt { background: #16A34A; }
+.sp-url-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .64rem; color: #334155; }
+
+/* 3 Suche */
+.sp-suche-feld {
+  margin-bottom: 10px; padding: 6px 12px; border-radius: 100px; border: 1px solid #E2E8F0;
+  font-size: .7rem; color: #334155;
+}
+.sp-treffer { position: relative; display: flex; flex-direction: column; gap: 1px; padding: 6px 4px; }
+.sp-treffer + .sp-treffer { margin-top: 6px; }
+.sp-treffer-url { font-size: .6rem; color: #475569; }
+.sp-treffer-titel { font-size: .8rem; color: #1A0DAB; font-weight: 600; }
+.sp-treffer-meta { font-size: .64rem; color: #475569; }
+.sp-treffer-text { font-size: .64rem; color: #94A3B8; }
+.sp-treffer-rahmen { inset: -2px -4px; }
+.sp-sterne { color: #F59E0B; letter-spacing: 1px; }
+.sp-sterne--leer { color: #CBD5E1; }
+.sp-treffer--eigen .sp-hinweis--unten { bottom: auto; top: -10px; right: -2px; }
+
+/* 4 KI */
+.sp-ki { display: flex; flex-direction: column; gap: 10px; }
+.sp-ki-frage {
+  align-self: flex-end; max-width: 80%; padding: 7px 11px; border-radius: 12px 12px 3px 12px;
+  background: #0F172A; color: #fff; font-size: .7rem;
+}
+.sp-ki-antwort {
+  max-width: 92%; padding: 9px 12px; border-radius: 12px 12px 12px 3px; background: #F1F5F9; font-size: .7rem;
+}
+.sp-ki-antwort ol { margin: 5px 0 0; padding-left: 16px; }
+.sp-ki-antwort li + li { margin-top: 2px; }
+.sp-ki .sp-hinweis--unten { bottom: 8px; }
+
+/* 5 Produktseite */
+.sp-pdp { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 12px; }
+.sp-pdp-bild { aspect-ratio: 1; border-radius: 8px; background: #F1EADF; }
+.sp-pdp-info { display: flex; flex-direction: column; gap: 4px; }
+.sp-pdp-info > b:first-child { font-size: .8rem; }
+.sp-pdp-bew { font-size: .62rem; color: #94A3B8; }
+.sp-pdp-preis { font-size: .9rem; }
+.sp-pdp-text { position: relative; font-size: .62rem; color: #64748B; }
+.sp-pdp-rahmen { inset: -4px -5px; }
+.sp-pdp-knopf {
+  margin-top: 4px; padding: 6px; border-radius: 6px; text-align: center;
+  font-size: .64rem; font-weight: 700; color: #fff; background: #0F172A;
+}
+.sp-pdp .sp-hinweis--rechts { top: auto; bottom: 8px; right: 10px; }
+
+/* 6 Postfach */
+.sp-mails { margin: 0; padding: 0; list-style: none; }
+.sp-mail { display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid #F1F5F9; }
+.sp-mail-punkt { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #2563EB; }
+.sp-mail-betreff { flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-mail-nr { flex: none; font-size: .62rem; color: #94A3B8; }
+.sp-mails + .sp-hinweis--rechts { top: auto; bottom: 10px; }
+
+/* ── Shopify geht nicht mehr ohne KI ───────────────────────────── */
+.sp-mitki {
+  position: relative; overflow: hidden; padding: 24px 0 120px;
+  background:
+    radial-gradient(560px 420px at 78% 50%, rgba(0,188,125,.12), transparent 70%),
+    #0B1424;
+}
+.sp-mitki-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+.sp-h2 .sp-gruen { color: var(--sp-gruen); }
+.sp-mitki-text .sp-h2 { margin-bottom: 18px; }
+.sp-mitki-intro { margin: 0 0 32px; font-size: 1.08rem; line-height: 1.7; color: var(--sp-fliess); }
+.sp-mitki-punkte { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.sp-mitki-punkte li { display: flex; gap: 16px; }
+.sp-mitki-haken {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 1px; border-radius: 50%;
+  color: var(--sp-navy); background: var(--sp-gruen);
+}
+.sp-mitki-punkte h3 { margin: 0 0 4px; font-size: 1.08rem; line-height: 1.35; color: #fff; }
+.sp-mitki-punkte p { margin: 0; font-size: .95rem; line-height: 1.6; color: var(--sp-leise); }
+
+/* Rechts: KI-Antwort im Fenster */
+.sp-mitki-chat { position: relative; }
+.sp-mitki-fenster {
+  overflow: hidden; border-radius: 20px; background: #111C2F;
+  border: 1px solid rgba(149,191,71,.32);
+  box-shadow: 0 40px 90px rgba(0,0,0,.45);
+}
+.sp-mitki-kopf {
+  display: flex; align-items: center; gap: 10px; padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.07); font-size: .9rem; font-weight: 700; color: #fff;
+}
+.sp-mitki-logo { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: var(--sp-navy); background: var(--sp-gruen); }
+.sp-mitki-verlauf { display: grid; gap: 14px; padding: 22px 20px 8px; }
+.sp-mitki-verlauf p { margin: 0; }
+.sp-mitki-frage {
+  justify-self: end; max-width: 82%; padding: 11px 15px; border-radius: 16px 16px 4px 16px;
+  background: #1E293B; color: #fff; font-size: .93rem; line-height: 1.5;
+}
+.sp-mitki-antwort { max-width: 92%; font-size: .93rem; line-height: 1.6; color: var(--sp-fliess); }
+.sp-mitki-produkt {
+  position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px;
+  background: #fff; color: #0F172A;
+  box-shadow: 0 0 0 2px rgba(0,188,125,.55), 0 12px 30px rgba(0,188,125,.18);
+}
+.sp-mitki-bild { flex: none; width: 56px; height: 56px; }
+.sp-mitki-bild svg { display: block; width: 100%; height: 100%; }
+.sp-mitki-produkt-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.sp-mitki-produkt-text strong { font-size: .95rem; }
+.sp-mitki-produkt-text small { font-size: .78rem; color: #64748B; }
+.sp-mitki-sterne { font-size: .8rem; color: #F59E0B; letter-spacing: .05em; }
+.sp-mitki-sterne em { font-style: normal; color: #475569; letter-spacing: 0; }
+.sp-mitki-preis { font-weight: 800; font-size: 1rem; white-space: nowrap; }
+.sp-mitki-quellen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .78rem; color: var(--sp-leise); }
+.sp-mitki-quellen > span:first-child { margin-right: 2px; }
+.sp-mitki-quelle { padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); color: var(--sp-fliess); }
+.sp-mitki-quelle--eigen { border-color: rgba(0,188,125,.5); color: #6EE7B7; background: rgba(0,188,125,.08); }
+.sp-mitki-eingabe {
+  display: flex; align-items: center; justify-content: space-between; margin: 14px 20px 20px; padding: 10px 10px 10px 16px;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,.1); font-size: .88rem; color: #64748B;
+}
+.sp-mitki-senden { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #334155; color: #fff; }
+.sp-mitki-marke {
+  position: absolute; right: 14px; top: -13px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 9px; font-size: .82rem; font-weight: 700;
+  color: var(--sp-navy); background: var(--sp-gruen); box-shadow: 0 10px 24px rgba(0,188,125,.35);
+}
+
+/* Nacheinander einblenden, sobald sichtbar */
+.sp-mitki-chat .sp-mitki-schritt { opacity: 0; transform: translateY(10px); }
+.sp-mitki-chat--an .sp-mitki-schritt {
+  opacity: 1; transform: none;
+  transition: opacity .5s ease, transform .5s ease; transition-delay: calc(var(--n) * .7s + .2s);
+}
+
+/* ── Über mich ───────────────────────────────────────────────────── */
+.sp-um { padding: 40px 0 104px; overflow: hidden; }
+.sp-um-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 64px; align-items: center; }
+.sp-um-text .sp-h2 { margin-bottom: 22px; }
+.sp-um-text > p { margin: 0 0 16px; max-width: 600px; font-size: 1.05rem; line-height: 1.75; color: var(--sp-fliess); }
+.sp-um-fakten {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  margin: 32px 0 36px; padding: 0; list-style: none;
+}
+.sp-um-fakten li { padding: 18px 18px 16px; border-radius: 16px; background: #111C2F; border: 1px solid rgba(149,191,71,.32); }
+.sp-um-wert { margin: 0 0 4px; font-size: 1.2rem; line-height: 1.25; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+.sp-um-fakt { margin: 0; font-size: .88rem; line-height: 1.45; color: var(--sp-leise); }
+
+/* Rechts: freigestelltes Foto vor grünem Schein, unten weich ausgeblendet */
+.sp-um-bild { position: relative; max-width: 480px; margin-left: auto; width: 100%; }
+.sp-um-schein {
+  position: absolute; left: 6%; right: 6%; top: 8%; bottom: 10%; border-radius: 50%; z-index: 0;
+  background: radial-gradient(closest-side, rgba(0,188,125,.30), rgba(149,191,71,.10) 60%, transparent 100%);
+  filter: blur(8px);
+}
+.sp-um-bild img {
+  position: relative; z-index: 1; display: block; width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+}
+.sp-um-schild {
+  position: absolute; z-index: 2; left: 50%; bottom: 7%; transform: translateX(-50%);
+  padding: 12px 20px; border-radius: 14px; text-align: center; white-space: nowrap;
+  background: rgba(17,28,47,.88); border: 1px solid rgba(149,191,71,.4);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px rgba(0,0,0,.4);
+}
+.sp-um-schild p { margin: 0; font-size: .85rem; color: var(--sp-leise); }
+.sp-um-schild .sp-um-name { margin-bottom: 2px; font-size: 1.02rem; font-weight: 700; color: #fff; }
+
+/* ── Preise ──────────────────────────────────────────────────────── */
+.sp-preise { padding: 40px 0 96px; }
+.sp-preise-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.sp-angebot {
+  display: flex; flex-direction: column; padding: 40px 40px 36px; border-radius: 20px;
+  background: #111C2F; border: 1px solid rgba(149,191,71,.32);
+}
+.sp-angebot-titel { margin: 0 0 6px; font-size: 1.6rem; line-height: 1.2; letter-spacing: -.02em; color: #fff; }
+.sp-angebot-sub { margin: 0 0 22px; font-size: 1.05rem; color: var(--sp-gruen); font-weight: 600; }
+.sp-angebot-text p { margin: 0 0 12px; font-size: 1rem; line-height: 1.7; color: var(--sp-fliess); }
+.sp-angebot-punkte {
+  display: grid; gap: 18px; margin: 18px 0 0; padding: 26px 0 0; list-style: none;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.sp-angebot-punkte li { display: flex; gap: 14px; }
+.sp-angebot-icon { flex: none; color: var(--sp-gruen); margin-top: 1px; }
+.sp-angebot-punkte p { margin: 0; font-size: .95rem; line-height: 1.55; color: var(--sp-leise); }
+.sp-angebot-punkte .sp-angebot-punkt-titel { margin-bottom: 2px; font-size: 1.02rem; font-weight: 700; color: #fff; }
+/* Preis unten bündig, auch wenn die Texte darüber unterschiedlich lang sind */
+.sp-angebot-preis { margin-top: auto; padding-top: 32px; }
+.sp-angebot-betrag {
+  margin: 0 0 10px; font-size: clamp(2.4rem, 3.6vw, 3rem); font-weight: 800; letter-spacing: -.03em;
+  line-height: 1; color: #fff;
+}
+.sp-angebot-betrag span { margin-left: 6px; font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--sp-leise); }
+.sp-angebot-fuss { margin: 0 0 24px; font-size: .9rem; line-height: 1.6; color: var(--sp-leise); min-height: 4.8em; }
+
+/* ── Rechner ─────────────────────────────────────────────────────── */
+.sp-rechner { padding: 24px 0 96px; }
+.sp-rechner-box, .sp-rechner-ergebnis { background: #111C2F; border: 1px solid rgba(149,191,71,.32); }
+.sp-rechner-box { padding: 48px 48px 40px; border-bottom: 0; border-radius: 20px 20px 0 0; }
+.sp-rechner-kopf { max-width: 780px; margin-bottom: 36px; }
+.sp-rechner-kopf p { margin: 0; font-size: 1.02rem; line-height: 1.7; color: var(--sp-fliess); }
+.sp-rechner-felder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 24px; }
+.sp .sp-feld-label {
+  display: block; margin: 0 0 8px; font-size: .95rem; font-weight: 700; letter-spacing: 0;
+  text-transform: none; color: #fff;
+}
+.sp-feld-box { position: relative; }
+.sp .sp-feld-box input {
+  width: 100%; padding: 14px 44px 14px 16px; border-radius: 12px; font-size: 1.1rem; font-weight: 600;
+  color: #fff; background: #0B1424; border: 1px solid rgba(255,255,255,.14);
+}
+.sp .sp-feld-box input:focus { border-color: var(--sp-gruen); background: #0B1424; }
+.sp .sp-feld-box--fehler input { border-color: #F87171; }
+.sp-feld-einheit {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  font-size: 1rem; color: var(--sp-leise); pointer-events: none;
+}
+.sp-feld-hinweis { margin: 7px 0 0; font-size: .85rem; line-height: 1.4; color: var(--sp-leise); }
+
+.sp-rechner-ergebnis { border-top: 0; border-radius: 0 0 20px 20px; overflow: hidden; }
+.sp-rechner-heute {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 28px 48px; background: rgba(0,188,125,.06);
+  border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.sp-rechner-heute p { margin: 0; max-width: 620px; font-size: 1.05rem; line-height: 1.6; color: var(--sp-fliess); }
+.sp-rechner-wert { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.sp-rechner-wert span { font-size: .85rem; color: var(--sp-leise); }
+.sp-rechner-wert strong { font-size: 1.9rem; line-height: 1.2; color: #fff; }
+.sp-rechner-spalten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sp-rechner-spalte { padding: 36px 48px; }
+.sp-rechner-spalte + .sp-rechner-spalte { border-left: 1px solid rgba(255,255,255,.08); }
+.sp-rechner-label { margin: 0; font-size: 1.05rem; color: var(--sp-fliess); }
+.sp-rechner-zahl {
+  margin: 4px 0 6px; font-size: clamp(3.2rem, 6vw, 4.5rem); font-weight: 800; line-height: 1;
+  letter-spacing: -.04em; color: var(--sp-gruen); font-variant-numeric: tabular-nums;
+}
+.sp-rechner-satz { margin: 0; font-size: 1.02rem; line-height: 1.55; color: #fff; }
+.sp-rechner-leer { margin: 0; padding: 36px 48px; color: #FCA5A5; border-top: 1px solid rgba(255,255,255,.08); }
+.sp-rechner-fuss {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  padding: 28px 48px; border-top: 1px solid rgba(255,255,255,.08);
+}
+.sp-rechner-fuss p { margin: 0; max-width: 720px; font-size: .95rem; line-height: 1.65; color: var(--sp-leise); }
+.sp-rechner-fuss .sp-knopf { flex: none; }
+.sp-rechner-details { padding: 0 48px; border-top: 1px solid rgba(255,255,255,.08); }
+.sp-rechner-details summary {
+  display: flex; justify-content: space-between; align-items: center; padding: 22px 0;
+  cursor: pointer; list-style: none; font-size: 1.05rem; font-weight: 700; color: #fff;
+}
+.sp-rechner-details summary::-webkit-details-marker { display: none; }
+.sp-rechner-details summary::after { content: "+"; font-size: 1.5rem; font-weight: 400; color: var(--sp-gruen); }
+.sp-rechner-details[open] summary::after { content: "–"; }
+.sp-rechner-details ul { margin: 0 0 16px; padding-left: 20px; }
+.sp-rechner-details li { margin-bottom: 8px; font-size: .95rem; line-height: 1.6; color: var(--sp-fliess); }
+.sp-rechner-details p { margin: 0 0 28px; font-size: .95rem; line-height: 1.65; color: var(--sp-leise); }
+
+/* ── Das beinhaltet die Betreuung ────────────────────────────────── */
+.sp-inhalt { padding: 24px 0 96px; }
+.sp-inhalt-liste {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+  margin: 0; padding: 0; list-style: none;
+}
+.sp-inhalt-karte {
+  padding: 30px 28px 32px; border-radius: 20px; background: #111C2F; border: 1px solid rgba(149,191,71,.32);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.sp-inhalt-karte:hover { border-color: rgba(149,191,71,.7); transform: translateY(-3px); }
+.sp-inhalt-icon {
+  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 12px;
+  color: var(--sp-gruen); background: rgba(0,188,125,.1); border: 1px solid rgba(0,188,125,.22);
+}
+.sp-inhalt-karte h3 { margin: 0 0 8px; font-size: 1.15rem; line-height: 1.3; color: #fff; }
+.sp-inhalt-karte p { margin: 0; font-size: .95rem; line-height: 1.65; color: var(--sp-leise); }
+
+/* ── Ablauf ──────────────────────────────────────────────────────── */
+.sp-ablauf { padding: 24px 0 96px; }
+.sp-ablauf-liste {
+  position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
+  margin: 0; padding: 0; list-style: none;
+}
+/* Verbindungslinie durch die Nummern */
+.sp-ablauf-liste::before {
+  content: ""; position: absolute; top: 23px; left: 12%; right: 12%; height: 2px;
+  background: linear-gradient(90deg, rgba(0,188,125,.15), rgba(0,188,125,.7) 50%, rgba(149,191,71,.15));
+}
+.sp-ablauf-schritt { position: relative; display: flex; flex-direction: column; align-items: center; }
+.sp-ablauf-nr {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 24px;
+  border-radius: 50%; font-size: 1.15rem; font-weight: 800; color: var(--sp-navy); background: var(--sp-gruen);
+  box-shadow: 0 0 0 6px #0B1424, 0 0 28px rgba(0,188,125,.45);
+}
+.sp-ablauf-karte {
+  flex: 1; width: 100%; padding: 26px 24px 24px; border-radius: 20px;
+  background: #111C2F; border: 1px solid rgba(149,191,71,.32);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.sp-ablauf-karte:hover { border-color: rgba(149,191,71,.7); transform: translateY(-3px); }
+.sp-ablauf-zeit {
+  display: inline-block; margin: 0 0 12px; padding: 4px 10px; border-radius: 999px;
+  font-size: .78rem; font-weight: 700; color: var(--sp-gruen); background: rgba(0,188,125,.1);
+}
+.sp-ablauf-karte h3 { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.3; color: #fff; }
+.sp-ablauf-text { margin: 0 0 18px; font-size: .95rem; line-height: 1.65; color: var(--sp-leise); }
+.sp-ablauf-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sp-ablauf-chips li {
+  padding: 4px 10px; border-radius: 8px; font-size: .78rem; color: var(--sp-fliess);
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+}
+.sp-ablauf-fuss {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  margin-top: 40px; padding: 26px 32px; border-radius: 20px;
+  background: rgba(0,188,125,.06); border: 1px solid rgba(0,188,125,.2);
+}
+.sp-ablauf-fuss p { margin: 0; max-width: 780px; font-size: 1rem; line-height: 1.65; color: var(--sp-fliess); }
+.sp-ablauf-fuss strong { color: #fff; }
+.sp-ablauf-fuss .sp-knopf { flex: none; }
+
+/* ── Eine Betreuung macht Sinn, wenn … ───────────────────────────── */
+.sp-passt { padding: 24px 0 120px; }
+.sp-passt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.sp-passt-spalte { padding: 36px 40px; border-radius: 20px; background: #111C2F; border: 1px solid rgba(255,255,255,.08); }
+.sp-passt-spalte--ja { border-color: rgba(149,191,71,.32); }
+.sp-passt-spalte h3 { margin: 0 0 22px; font-size: 1.3rem; color: #fff; }
+.sp-passt-spalte ul { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.sp-passt-spalte li { display: flex; gap: 14px; font-size: 1rem; line-height: 1.55; color: var(--sp-fliess); }
+.sp-passt-icon { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; }
+.sp-passt-spalte--ja .sp-passt-icon { color: var(--sp-navy); background: var(--sp-gruen); }
+.sp-passt-spalte--nein .sp-passt-icon { color: var(--sp-leise); background: rgba(255,255,255,.08); }
+.sp-passt-spalte--nein li { color: var(--sp-leise); }
+.sp-passt-fuss {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px;
+  margin-top: 48px; text-align: center;
+}
+.sp-passt-fuss p { margin: 0; font-size: 1.02rem; color: var(--sp-fliess); }
+
+/* ── Häufige Fragen ───────────────────────────────────────────────── */
+.sp-faq { padding: 24px 0 120px; }
+.sp-faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+.sp-faq-kopf { position: sticky; top: 110px; }
+.sp-faq-kopf p { margin: 0 0 28px; max-width: 380px; font-size: 1.05rem; line-height: 1.7; color: var(--sp-fliess); }
+.sp-faq-liste { display: grid; gap: 12px; }
+.sp-faq-item {
+  border-radius: 16px; background: #111C2F; border: 1px solid rgba(255,255,255,.08);
+  transition: border-color .2s ease;
+}
+.sp-faq-item[open], .sp-faq-item:hover { border-color: rgba(149,191,71,.45); }
+.sp-faq-item summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  padding: 20px 24px; cursor: pointer; list-style: none;
+  font-size: 1.05rem; font-weight: 700; line-height: 1.4; color: #fff;
+}
+.sp-faq-item summary::-webkit-details-marker { display: none; }
+.sp-faq-item summary::after {
+  content: "+"; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  font-size: 1.2rem; font-weight: 500; color: var(--sp-gruen); background: rgba(0,188,125,.1);
+  transition: transform .2s ease;
+}
+.sp-faq-item[open] summary::after { transform: rotate(45deg); }
+.sp-faq-item p { margin: 0; padding: 0 24px 22px; font-size: .98rem; line-height: 1.7; color: var(--sp-fliess); }
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+/* Unter 1180 px reicht der Platz links nicht mehr: Text oben, Bild als Streifen darunter. */
+@media (max-width: 1180px) {
+  .sp-hero { display: flex; flex-direction: column; }
+  .sp-hero-grid { min-height: 0; padding: 56px 32px 0; }
+  .sp-hero-text { max-width: 640px; }
+  .sp-hero::after { z-index: 1; height: 120px; }
+  .sp-hero-bg {
+    position: relative; order: 2; z-index: 0; right: auto; width: 100%; height: auto;
+    aspect-ratio: 1.6; object-fit: cover; object-position: 82% center;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 20%);
+  }
+}
+@media (max-width: 1080px) {
+  .sp-mitki-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .sp-mitki-chat { max-width: 560px; }
+  .sp-eckdaten-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .sp-eckdaten-liste li:nth-child(3) { border-left: 0; }
+  .sp-problem-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp-preise-grid, .sp-passt-grid { grid-template-columns: minmax(0, 1fr); }
+  .sp-um-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .sp-faq-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .sp-faq-kopf { position: static; }
+  /* Ablauf senkrecht: Nummern links an einer Linie */
+  .sp-ablauf-liste { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 680px; margin: 0 auto; }
+  .sp-ablauf-liste::before { top: 24px; bottom: 24px; left: 23px; right: auto; width: 2px; height: auto;
+    background: linear-gradient(180deg, rgba(0,188,125,.7), rgba(149,191,71,.15)); }
+  .sp-ablauf-schritt { flex-direction: row; align-items: flex-start; gap: 20px; }
+  .sp-ablauf-nr { flex: none; margin: 0; }
+  .sp-ablauf-fuss { flex-direction: column; align-items: flex-start; }
+  .sp-um-bild { margin: 0 auto; max-width: 420px; }
+  .sp-angebot-fuss { min-height: 0; }
+  .sp-inhalt-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp-rechner-felder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp-rechner-fuss { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .sp-probleme { padding: 72px 0; }
+  .sp-mitki { padding: 8px 0 88px; }
+  .sp-mitki-verlauf { padding: 18px 14px 6px; }
+  .sp-mitki-produkt { gap: 10px; padding: 24px 10px 10px; }
+  .sp-mitki-marke { right: 10px; }
+  .sp-mitki-bild { width: 46px; height: 46px; }
+  .sp-eckdaten { padding: 32px 0 0; }
+  .sp-eckdaten-liste li { padding: 4px 8px; }
+  .sp-eckdaten-wert { font-size: 1.6rem; }
+  .sp-eckdaten-titel { font-size: 1rem; }
+  .sp-eckdaten-text { font-size: .88rem; }
+  .sp-wrap { padding: 0 20px; }
+  .sp-kopf { margin-bottom: 36px; }
+  .sp-problem-liste { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .sp-problem-bild { height: 220px; padding: 18px 18px 0; }
+  .sp-probleme-fuss .sp-knopf { width: 100%; }
+  .sp-wrap.sp-hero-grid { padding: 44px 20px 0; }
+  .sp-knoepfe { flex-direction: column; }
+  .sp-knopf { width: 100%; text-align: center; }
+  .sp-hero-bg { aspect-ratio: 1.3; object-position: 96% center; }
+  .sp-preise, .sp-rechner, .sp-inhalt { padding-bottom: 72px; }
+  .sp-passt { padding-bottom: 88px; }
+  .sp-um { padding: 24px 0 72px; }
+  .sp-ablauf { padding-bottom: 72px; }
+  .sp-faq { padding-bottom: 88px; }
+  .sp-faq-item summary { padding: 18px 18px; font-size: 1rem; }
+  .sp-faq-item p { padding: 0 18px 20px; }
+  .sp-faq-kopf .sp-knopf { width: 100%; }
+  .sp-ablauf-schritt { gap: 14px; }
+  .sp-ablauf-nr { width: 40px; height: 40px; font-size: 1rem; }
+  .sp-ablauf-liste::before { left: 19px; }
+  .sp-ablauf-karte { padding: 22px 18px 20px; }
+  .sp-ablauf-fuss { padding: 22px 20px; }
+  .sp-ablauf-fuss .sp-knopf { width: 100%; }
+  .sp-um-fakten { grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 24px 0 28px; }
+  .sp-um-fakten li { display: flex; align-items: baseline; gap: 12px; padding: 14px 16px; }
+  .sp-um-wert { flex: none; font-size: 1.1rem; margin: 0; white-space: nowrap; }
+  .sp-angebot { padding: 28px 22px; }
+  .sp-angebot-titel { font-size: 1.35rem; }
+  .sp-rechner-box { padding: 32px 20px 28px; }
+  .sp-rechner-felder { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .sp-rechner-heute { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
+  .sp-rechner-wert { align-items: flex-start; text-align: left; }
+  .sp-rechner-spalten { grid-template-columns: minmax(0, 1fr); }
+  .sp-rechner-spalte { padding: 28px 20px; }
+  .sp-rechner-spalte + .sp-rechner-spalte { border-left: 0; border-top: 1px solid rgba(255,255,255,.08); }
+  .sp-rechner-fuss, .sp-rechner-leer { padding: 24px 20px; }
+  .sp-rechner-details { padding: 0 20px; }
+  .sp-inhalt-liste { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .sp-passt-spalte { padding: 28px 22px; }
+  .sp-passt-fuss .sp-knopf { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-mitki-chat .sp-mitki-schritt { opacity: 1; transform: none; transition: none; }
+  .sp-problem, .sp-inhalt-karte, .sp-ablauf-karte, .sp-faq-item, .sp-faq-item summary::after { transition: none; }
+  .sp-inhalt-karte:hover, .sp-ablauf-karte:hover { transform: none; }
+  .sp-problem:hover { transform: none; }
+  .sp-knopf { transition: none; }
+  .sp-knopf:hover { transform: none; }
+}

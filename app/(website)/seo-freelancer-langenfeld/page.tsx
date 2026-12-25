@@ -240,7 +240,7 @@ const REDESIGN_PUNKTE = [
 const FAQ = [
   {
     q: 'Was kostet ein SEO Freelancer in Langenfeld?',
-    a: 'Meine laufende Betreuung startet bei 299 € im Monat, ein einmaliges Audit bei 799 €. Freelancer liegen generell etwa 30–50 % unter Agenturpreisen, weil weniger Overhead anfällt.',
+    a: 'Meine laufende Betreuung startet bei 390 € im Monat. Freelancer liegen generell etwa 30–50 % unter Agenturpreisen, weil weniger Overhead anfällt.',
     link: { href: '/blog/was-kostet-seo', text: 'Ausführliche Einordnung: Was kostet SEO' },
   },
   {
@@ -270,7 +270,7 @@ const FAQ = [
   },
   {
     q: 'Gibt es eine Mindestlaufzeit?',
-    a: 'Bei der monatlichen Betreuung sechs Monate. Kürzer ergibt fachlich keinen Sinn, weil SEO Vorlauf braucht. Das Audit ist ein einmaliges Projekt ohne Bindung.',
+    a: 'Bei der monatlichen Betreuung sechs Monate. Kürzer ergibt fachlich keinen Sinn, weil SEO Vorlauf braucht. Danach ist sie monatlich kündbar.',
     link: null,
   },
   {

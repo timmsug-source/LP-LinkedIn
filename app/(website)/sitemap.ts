@@ -21,10 +21,15 @@ export const revalidate = 3600
  * wurde. Blogbeiträge brauchen das nicht, die bringen ihr eigenes mit.
  */
 const LAST_UPDATED = {
-  home: '2026-09-30',
-  seoFreelancerLangenfeld: '2026-09-30',
+  home: '2026-12-25',
+  seoFreelancerLangenfeld: '2026-12-25',
+  seoFuerHandwerk: '2026-12-25',
   // Gleiches Datum wie STAND in app/(website)/geo-freelancer/page.tsx
-  geoFreelancer: '2026-10-13',
+  geoFreelancer: '2026-12-25',
+  // Gleiches Datum wie STAND in app/(website)/preise/page.tsx
+  preise: '2026-12-12',
+  // Gleiches Datum wie STAND in app/(website)/ueber-mich/page.tsx
+  ueberMich: '2026-12-25',
   impressum: '2026-10-01',
 } as const
 
@@ -59,10 +64,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
+      url: `${BASE_URL}/seo-fuer-handwerk`,
+      lastModified: LAST_UPDATED.seoFuerHandwerk,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/preise`,
+      lastModified: LAST_UPDATED.preise,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/geo-freelancer`,
       lastModified: LAST_UPDATED.geoFreelancer,
       changeFrequency: 'monthly',
       priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/ueber-mich`,
+      lastModified: LAST_UPDATED.ueberMich,
+      changeFrequency: 'monthly',
+      priority: 0.7,
     },
     ...blogEntries,
     {

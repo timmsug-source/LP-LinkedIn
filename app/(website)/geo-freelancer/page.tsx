@@ -31,13 +31,12 @@ const URL = `${BASE_URL}/geo-freelancer`
 
 /* Sichtbar im Hero und als dateModified im Schema. Bei jeder inhaltlichen
    Überarbeitung hochsetzen – und in sitemap.ts gleich mit. */
-const STAND = '2026-10-13'
+const STAND = '2026-12-25'
 
-/* Preise wie auf den übrigen Leistungsseiten (Audit 799 €, Betreuung ab
-   299 € im Monat, sechs Monate Mindestlaufzeit). Die Website hat noch keinen
-   festen Einstiegspreis und steht deshalb auf Anfrage. */
-const PREIS_AUDIT = '799 €'
-const PREIS_BETREUUNG = '299 €'
+/* Preise wie auf /preise (Betreuung ab 390 € im Monat, sechs Monate
+   Mindestlaufzeit). Die Website hat noch keinen festen Einstiegspreis und
+   steht deshalb auf Anfrage. */
+const PREIS_BETREUUNG = '390 €'
 
 export const metadata: Metadata = {
   title: TITEL,
@@ -90,7 +89,7 @@ const BREADCRUMB_SCHEMA = breadcrumbSchema([
 const STREIFEN = [
   { titel: 'Website, SEO und GEO', text: 'Aus einer Hand, von dem, der die Seite auch baut.' },
   { titel: 'Belegt statt behauptet', text: 'Zahlen aus der Search Console und wiederholte KI-Tests.' },
-  { titel: 'Festpreis-Einstieg', text: 'Audit zum Festpreis statt Agenturstunden oder Dauervertrag.' },
+  { titel: 'Feste Preise', text: 'Feste Monatspakete statt Agenturstunden, nach 6 Monaten monatlich kündbar.' },
   { titel: 'Aus dem Rheinland', text: 'Langenfeld zwischen Düsseldorf und Köln, remote deutschlandweit.' },
 ]
 
@@ -223,7 +222,7 @@ const ABLAUF: Schritt[] = [
     alt: 'Prompt-Test in vier KI-Systemen, Nennungen im Vergleich zu Wettbewerbern, Technik-Check und Maßnahmenliste',
     punkte: ['Prompt-Tests in 4 KI-Systemen', 'Technik, Profile und 3 Wettbewerber', 'Maßnahmenliste nach Wirkung sortiert'],
     titel: 'GEO-Audit',
-    dauer: 'Festpreis',
+    dauer: 'erster Monat',
     text: 'Ich stelle die Fragen, die deine Kunden einer KI stellen, und prüfe Technik und Profile. Du bekommst eine klare Liste, was zuerst zu tun ist.',
   },
   {
@@ -254,13 +253,6 @@ const PAKETE = [
     zusatz: 'unverbindlich',
     text: 'Erster Test mit meinem GEO-Sichtbarkeits-Tool: Wirst du in ChatGPT, Perplexity, Gemini und Google AI Overviews genannt? Das Ergebnis besprechen wir im kostenlosen Erstgespräch.',
     hervorgehoben: true,
-  },
-  {
-    name: 'GEO-Audit',
-    preis: PREIS_AUDIT,
-    zusatz: 'Festpreis, einmalig',
-    text: 'Prompt-Tests in 4 KI-Systemen, Technik-Check, Profile, Vergleich mit 3 Wettbewerbern, Maßnahmenliste und Ergebnis-Call.',
-    hervorgehoben: false,
   },
   {
     name: 'GEO-Website',
@@ -298,7 +290,7 @@ const SHORT_FACTS = [
 const FAQ = [
   {
     q: 'Was kostet ein GEO Freelancer?',
-    a: `Das hängt vom Umfang ab. Bei mir startest du mit einem kostenlosen KI-Schnellcheck. Das GEO-Audit kostet ${PREIS_AUDIT} als Festpreis, die laufende Betreuung startet bei ${PREIS_BETREUUNG} im Monat. Agenturen liegen oft höher, weil Team und Büro mitbezahlt werden.`,
+    a: `Das hängt vom Umfang ab. Bei mir startest du mit einem kostenlosen KI-Schnellcheck, die laufende Betreuung startet bei ${PREIS_BETREUUNG} im Monat. Agenturen liegen oft höher, weil Team und Büro mitbezahlt werden.`,
     link: null,
   },
   {

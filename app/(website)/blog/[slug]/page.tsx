@@ -13,6 +13,7 @@ import { extractFaq, faqSchema } from '@/lib/faq'
 import { extractHowTo, howToSchema } from '@/lib/howto'
 import PostToc from './toc'
 import MobilCta from './mobil-cta'
+import Lesefortschritt from './lesefortschritt'
 import BuchenKnopf, { BUCHUNG_URL } from '@/components/BuchenKnopf'
 
 interface Props { params: Promise<{ slug: string }> }
@@ -313,6 +314,7 @@ export default async function BlogPost({ params }: Props) {
       </article>
 
       <MobilCta />
+      <Lesefortschritt />
 
       <footer>
         <p className="foot-copy">© 2026 Timm Schurig · SEO & Webdesign Freelancer · Langenfeld</p>

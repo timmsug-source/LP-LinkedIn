@@ -3,6 +3,7 @@ import BuchenKnopf from '@/components/BuchenKnopf'
 import Kundenwebsites from '@/components/Kundenwebsites'
 import AblaufStapel from '@/components/AblaufStapel'
 import KontaktBuchung from '@/components/KontaktBuchung'
+import Leistungswahl from '@/components/Leistungswahl'
 import BlogVorschau from '@/components/BlogVorschau'
 import NewsStreifen, { ANZAHL_NEWS } from '@/components/NewsStreifen'
 import V2Footer from '@/components/V2Footer'
@@ -187,6 +188,9 @@ export default function Startseite() {
           </div>
         </div>
       </section>
+
+      {/* Alle Leistungen mit Link auf ihre Seite, Shopify als großer Teaser. */}
+      <Leistungswahl />
 
       {/* Über mich: Überschrift mittig, darunter zwei Karten, zwischen denen
           das Porträt steht – es liegt vor den Karten und überragt sie. */}

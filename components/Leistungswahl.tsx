@@ -6,8 +6,8 @@ import './leistungswahl.css'
  * Leistungsübersicht auf der Startseite: SEO für Shopify groß als Teaser,
  * daneben die drei anderen Leistungen. Jede Karte führt auf ihre Seite.
  *
- * Preise müssen zu /preise passen. /shopify und /website-erstellen-lassen
- * müssen live sein, bevor diese Sektion live geht.
+ * Preise müssen zu /preise passen. Webdesign führt auf den Website-Abschnitt
+ * von /preise, solange /website-erstellen-lassen offline ist (archiv/).
  */
 const LEISTUNGEN = [
   {
@@ -26,7 +26,7 @@ const LEISTUNGEN = [
     titel: 'Webdesign',
     text: 'Eine schnelle Website, die zu dir passt, Anfragen bringt und von Anfang an auf Google ausgelegt ist.',
     preis: 'Ab 790 € mit SEO-Vertrag',
-    href: '/website-erstellen-lassen',
+    href: '/preise#website',
   },
 ]
 

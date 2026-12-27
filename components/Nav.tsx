@@ -10,7 +10,7 @@ import './nav-mega.css'
    Sprungmarken gehören zu den Sektionen der Startseite – von anderen Seiten
    aus führen sie dorthin zurück. */
 const LINKS = [
-  { label: 'Über mich', href: '/ueber-mich' },
+  { label: 'Über mich', href: '/#ueber-mich' },
   { label: 'Ablauf', href: '/#ablauf' },
   { label: 'Blog', href: '/blog' },
   { label: 'Preise', href: '/preise' },
@@ -28,15 +28,13 @@ const LEISTUNGEN: Eintrag[] = [
     icon: <svg {...ic}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg> },
   { label: 'GEO', text: 'In ChatGPT und KI-Antworten auftauchen', href: '/geo-freelancer',
     icon: <svg {...ic}><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /><path d="m12 8 1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2Z" /></svg> },
-  { label: 'Webdesign', text: 'Websites, die Anfragen bringen', href: '/website-erstellen-lassen',
+  { label: 'Webdesign', text: 'Websites, die Anfragen bringen', href: '/preise#website',
     icon: <svg {...ic}><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M3 8h18M8 21h8" /></svg> },
   { label: 'SEO für Shopify', text: 'Mehr Bestellungen für deinen Shop', href: '/shopify',
     icon: <svg {...ic}><path d="M6 7h12l-1 13H7L6 7Z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg> },
 ]
 
 const ZIELGRUPPEN: Eintrag[] = [
-  { label: 'Handwerksbetriebe', text: 'Mehr Aufträge aus der Region', href: '/seo-fuer-handwerk',
-    icon: <svg {...ic}><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4Z" /></svg> },
   { label: 'Onlineshops', text: 'Shopify-Shops bei Google und in KI-Suchen', href: '/shopify',
     icon: <svg {...ic}><path d="M3 9l1.5-5h15L21 9" /><path d="M4 9v11h16V9" /><path d="M3 9h18" /><path d="M9 20v-6h6v6" /></svg> },
   { label: 'Langenfeld & Umgebung', text: 'Freelancer zwischen Düsseldorf und Köln', href: '/seo-freelancer-langenfeld',

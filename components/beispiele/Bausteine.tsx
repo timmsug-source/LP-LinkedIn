@@ -61,7 +61,7 @@ export function BeispielFuss({ marke }: { marke: string }) {
     <footer className="lp-fuss">
       <span>© 2026 {marke} (fiktiv)</span>
       <span>Impressum · Datenschutz</span>
-      <Link href="/chatgpt-ads">Gebaut von Timm Schurig</Link>
+      <Link href="/">Gebaut von Timm Schurig</Link>
     </footer>
   )
 }

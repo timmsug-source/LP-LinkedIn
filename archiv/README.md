@@ -13,6 +13,7 @@ oder ausgeliefert: Next.js routet nur `app/`, und `tsconfig.json` schließt
 | `app/seo-freelancer-langenfeld/` | alte Langenfeld-Seite |
 | `app/seo-freelancer/`, `app/geo-agentur-langenfeld/`, `app/referenzen/` | alte Leistungs- und Referenzseiten – leiten per 301 weiter (`next.config.ts`) |
 | `app/bewerbung/` | Bewerbungsseite |
+| `app/chatgpt-ads/` | Leistungsseite ChatGPT Ads, am 27.12.2026 offline genommen; beim Zurückholen den Link in `components/beispiele/Bausteine.tsx` wieder auf `/chatgpt-ads` setzen |
 | `app/beispiel/`, `app/coach-eddy/`, `app/fabian-coaching/`, `app/fabian-coaching-hell/`, `app/michael-mbr/`, `app/naturheilpraxis-brenscheidt/` | Kunden- und Demoseiten (liefern jetzt 404) |
 | `app/api/` | API-Routen der Coaching-Demo (Gemini-Analyse, Terminbuchung) |
 | `components/` | Komponenten der alten Seite, dazu `AblaufLinie.tsx` (s. u.) |

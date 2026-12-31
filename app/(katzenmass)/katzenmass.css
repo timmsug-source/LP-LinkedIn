@@ -1,0 +1,377 @@
+/* Beispiel-Shop „Katzenmaß“ (/beispiel-shopify-katzenbedarf).
+   Lädt nur im Layout dieser Route-Gruppe. Alle Klassen beginnen mit km-,
+   allgemeine Regeln gelten nur innerhalb von .km – der Rest der Website bleibt
+   unberührt. */
+
+.km-body { margin: 0; }
+
+.km {
+  --km-tinte: #14203a;
+  --km-grau: #46536f;
+  --km-link: #2b4a9b;
+  --km-orange: #f0892b;
+  --km-wand: #3d55a3;
+  --km-putz: #e6e9ee;
+  --km-leiste: #f5f6f9;
+  --km-boden: #94755f;
+  --km-linie: #c3ccdf;
+  --km-linie-hell: #d5dceb;
+  --km-linie-dunkel: #8d9ab8;
+  --km-flaeche: #eef1f6;
+  --km-fuss: #d6def0;
+  /* Maßstab: Pixel pro Zentimeter. Hiervon hängen alle Bäume und Katzen ab. */
+  --s: 2.2px;
+
+  font-family: var(--km-text), 'Segoe UI', sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--km-tinte);
+  background: #ffffff;
+  overflow-x: clip;
+}
+
+/* :where() hält die Grundregeln schwach, damit jede Klasse sie überschreibt. */
+:where(.km a) { color: var(--km-link); }
+:where(.km a:hover) { color: var(--km-tinte); }
+.km :focus-visible { outline: 3px solid var(--km-orange); outline-offset: 3px; }
+.km summary { cursor: pointer; list-style: none; }
+.km summary::-webkit-details-marker { display: none; }
+
+/* ── Überschriften und Abstände ─────────────────────────────────────── */
+
+.km h1, .km-h2 { font-family: var(--km-titel), 'Arial Narrow', sans-serif; font-weight: 800; }
+.km h1 { letter-spacing: -0.015em; }
+.km-h2 { margin: 0; font-size: 46px; line-height: 1.05; letter-spacing: -0.01em; }
+.km-h2-10 { margin-bottom: 10px; }
+.km-h2-12 { margin-bottom: 12px; }
+.km-h2-16 { margin-bottom: 16px; }
+.km-h2-20 { margin-bottom: 20px; }
+.km-h2-24 { margin-bottom: 24px; }
+.km-h2-28 { margin-bottom: 28px; }
+.km-h2-32 { margin-bottom: 32px; }
+.km-h2-40px { font-size: 40px; }
+.km-ausgewogen { text-wrap: balance; }
+
+.km-breite { max-width: 1240px; margin: 0 auto; }
+.km-abschnitt { padding: 0 24px; }
+.km-oben { padding-top: 24px; }
+.km-abstand-88 { padding-top: 88px; }
+.km-abstand-96 { padding-top: 96px; }
+.km-abstand-104 { padding-top: 104px; }
+.km-abstand-112 { padding-top: 112px; }
+
+.km-einleitung-640 { margin: 0 0 36px; max-width: 640px; }
+.km-einleitung-680 { margin: 0 0 36px; max-width: 680px; }
+.km-einleitung-28 { margin-bottom: 28px; }
+
+.km-bild-4-3 { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* ── Hinweisleiste, Kopf, Fuß ───────────────────────────────────────── */
+
+.km-hinweisleiste { margin: 0; background: var(--km-tinte); color: #ffffff; text-align: center; padding: 9px 20px; font-size: 15px; }
+.km-hinweisleiste a { color: #ffffff; }
+
+.km-kopf { border-bottom: 1px solid var(--km-linie-hell); }
+.km-kopf-innen { max-width: 1320px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.km-logo { display: flex; flex-direction: column; width: 174px; color: var(--km-tinte); text-decoration: none; }
+.km-logo span { font-family: var(--km-titel), 'Arial Narrow', sans-serif; font-weight: 800; font-size: 37px; line-height: 1; letter-spacing: -0.01em; }
+.km-nav { display: flex; gap: 26px; font-weight: 500; font-size: 17px; }
+.km-nav a { padding: 10px 0; color: var(--km-tinte); text-decoration: none; }
+.km-nav .km-aktiv { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--km-orange); text-underline-offset: 7px; }
+.km-menue { display: none; position: relative; }
+.km-menue summary { width: 44px; height: 44px; display: grid; place-items: center; }
+.km-menue nav { position: absolute; top: 58px; left: -24px; z-index: 5; width: 300px; max-width: calc(100vw - 50px); padding: 12px 24px; display: flex; flex-direction: column; background: #ffffff; border: 1px solid var(--km-linie-hell); }
+.km-menue nav a { padding: 11px 0; color: var(--km-tinte); text-decoration: none; }
+.km-korb { position: relative; width: 44px; height: 44px; display: grid; place-items: center; }
+.km-korb-zahl { position: absolute; top: 2px; right: 0; min-width: 20px; border-radius: 10px; background: var(--km-orange); font-weight: 700; font-size: 13px; line-height: 20px; text-align: center; }
+
+.km-fuss { margin-top: 112px; padding: 64px 24px 40px; background: var(--km-tinte); color: #ffffff; font-size: 16px; }
+.km-fuss a, .km-fuss-text, .km-fuss-schluss { color: var(--km-fuss); }
+.km-fuss-spalten { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px; }
+.km-fuss-titel { margin: 0 0 12px; font-weight: 700; font-size: 18px; }
+.km-fuss-text { margin: 0; }
+.km-fuss-links { display: grid; gap: 10px; }
+.km-fuss-schluss { max-width: 1240px; margin: 48px auto 0; padding-top: 24px; border-top: 1px solid #3a4867; }
+
+/* ── Produktkarten im gleichen Maßstab ──────────────────────────────── */
+
+.km-liste { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; }
+.km-liste-40 { row-gap: 40px; }
+.km-liste-48 { row-gap: 48px; }
+.km-karte { position: relative; min-width: 0; }
+.km-karte-buehne {
+  --kante: calc(var(--s) * 122 + 20px);
+  position: relative;
+  height: calc(var(--s) * var(--raum) + 20px);
+  background: linear-gradient(to top,
+    var(--km-boden) 0 34px,
+    var(--km-leiste) 34px 44px,
+    var(--km-wand) 44px var(--kante),
+    var(--km-putz) var(--kante) calc(var(--kante) + 7px),
+    var(--km-wand) calc(var(--kante) + 7px) calc(var(--kante) + 11px),
+    var(--km-putz) calc(var(--kante) + 11px));
+}
+/* Bildhöhe = (Baumhöhe + 22 cm) × Maßstab. Das Bild zeigt 12 cm unter dem
+   Boden, deshalb rutscht es um 12 cm nach unten. */
+.km-karte-buehne img { position: absolute; left: var(--x); bottom: calc(14px - var(--s) * 12); transform: translateX(-50%); display: block; width: auto; max-width: none; height: calc(var(--s) * var(--bild)); }
+.km-marke { position: absolute; right: 14px; bottom: calc(var(--s) * var(--hoehe) + 14px); width: 54px; padding-bottom: 6px; border-bottom: 2px solid currentColor; font-weight: 700; font-size: 16px; line-height: 1; text-align: right; }
+.km-marke-hell { color: #ffffff; }
+.km-katze { position: absolute; left: 5%; bottom: 44px; width: auto; height: calc(var(--s) * var(--cm)); opacity: 0.95; }
+.km-karte-info { padding: 18px 20px 0; font-size: 17px; }
+.km-karte-info h3 { margin: 0; font-size: 1.2em; line-height: 1.25; font-weight: 700; }
+.km-karte-info h3 a { color: var(--km-tinte); text-underline-offset: 4px; }
+.km-karte-info p { margin: 6px 0 0; }
+.km-karte-text, .km-karte-varianten { color: var(--km-grau); }
+.km-karte-info .km-karte-preis { margin-top: 8px; font-weight: 700; font-size: 1.12em; }
+.km-karte-info .km-karte-varianten { margin-top: 2px; }
+
+/* ── Tabellen und Fragen ────────────────────────────────────────────── */
+
+.km-tabelle-rahmen { overflow-x: auto; }
+.km-tabelle { width: 100%; border-collapse: separate; border-spacing: 0; overflow: clip; font-size: 17px; text-align: left; border-top: 2px solid var(--km-tinte); border-bottom: 2px solid var(--km-tinte); }
+.km-tabelle th, .km-tabelle td { padding: var(--y) 12px; border-bottom: 1px solid var(--km-linie-hell); }
+.km-tabelle thead th { border-bottom-color: var(--km-linie-dunkel); }
+.km-tabelle tbody th { position: sticky; left: 0; background: #ffffff; }
+.km-tabelle tr > :first-child { padding-left: 0; }
+.km-tabelle tr > :last-child { padding-right: 0; }
+.km-tabelle .km-rechts { text-align: right; }
+.km-tabelle-vergleich { --y: 12px; min-width: 960px; }
+.km-tabelle-vergleich thead th:nth-child(1), .km-tabelle-vergleich thead th:nth-child(4) { width: 20%; }
+.km-tabelle-vergleich thead th:nth-child(2), .km-tabelle-vergleich thead th:nth-child(5), .km-tabelle-vergleich thead th:nth-child(6) { width: 11%; }
+.km-tabelle-vergleich thead th:nth-child(3) { width: 9%; }
+.km-tabelle-vergleich thead th:nth-child(7) { width: 10%; }
+.km-tabelle-vergleich thead th:nth-child(8) { width: 8%; }
+.km-tabelle-masse { --y: 11px; min-width: 460px; }
+.km-tabelle-masse thead th { width: 22%; }
+.km-tabelle-masse thead th:first-child { width: 34%; }
+.km-tabelle-masse tbody th { font-weight: 400; }
+
+.km-fragen details { border-top: 1px solid var(--km-linie); padding: 18px 0; }
+.km-fragen details:last-child { border-bottom: 1px solid var(--km-linie); }
+.km-fragen summary { font-weight: 700; font-size: 21px; line-height: 1.3; }
+.km-fragen p { margin: 10px 0 0; }
+
+/* ── Startseite ─────────────────────────────────────────────────────── */
+
+.km-hero { position: relative; background: var(--km-putz); }
+.km-hero-text { position: absolute; z-index: 1; left: 9.2%; top: 44px; width: min(620px, 48%); }
+.km-hero-text h1 { margin: 0 0 14px; font-size: 66px; line-height: 0.98; text-wrap: balance; }
+.km-hero-text p { margin: 0 0 22px; max-width: 500px; font-size: 20px; line-height: 1.4; }
+.km-knopf { display: inline-block; padding: 14px 26px; border-radius: 4px; background: var(--km-orange); color: var(--km-tinte); font-weight: 700; font-size: 18px; text-decoration: none; }
+.km-hero-bild { display: block; width: 100%; height: auto; object-fit: cover; }
+
+.km-gewichte { background: linear-gradient(var(--km-putz) 0 40px, var(--km-wand) 40px 45px, var(--km-putz) 45px 54px, var(--km-wand) 54px); }
+.km-gewichte-raster { max-width: 1240px; margin: 0 auto; padding: 84px 24px 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); column-gap: 40px; row-gap: 32px; }
+.km-gewicht { display: flex; flex-direction: column; color: #ffffff; text-decoration: none; }
+.km-gewicht svg { width: 100%; height: 240px; }
+.km-gewicht h3 { margin: 22px 0 6px; font-family: var(--km-titel), 'Arial Narrow', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; }
+.km-gewicht p { margin: 0 0 14px; }
+.km-gewicht-link { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+.km-bereiche { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap: 24px; row-gap: 36px; }
+.km-bereiche a { color: var(--km-tinte); text-decoration: none; }
+.km-bereiche h3 { margin: 14px 0 2px; font-weight: 700; font-size: 22px; }
+.km-bereiche p { margin: 0; color: var(--km-grau); }
+
+.km-regal-kopf { max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: end; justify-content: space-between; }
+.km-regal-kopf p { margin: 0; max-width: 600px; }
+.km-regal-kopf > a { padding: 10px 0; font-weight: 700; text-underline-offset: 4px; }
+.km-regal { margin-top: 32px; overflow-x: auto; background: linear-gradient(var(--km-putz) 0 327px, var(--km-wand) 327px 331px, var(--km-putz) 331px 339px, var(--km-wand) 339px 610px, var(--km-leiste) 610px 622px, var(--km-boden) 622px 660px, #ffffff 660px); }
+.km-regal-raster { min-width: 1180px; max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 74px repeat(5, minmax(0, 1fr)); column-gap: 14px; }
+.km-messlatte { display: block; font-family: var(--km-text), sans-serif; font-size: 16px; font-weight: 500; }
+.km-regal-produkt { display: flex; flex-direction: column; min-width: 0; color: var(--km-tinte); text-decoration: none; }
+.km-regal-platz { height: 660px; display: flex; align-items: flex-end; justify-content: center; }
+.km-regal-platz img { display: block; width: auto; }
+.km-regal-produkt strong { margin-top: 16px; font-size: 19px; }
+.km-regal-masse { color: var(--km-grau); }
+.km-regal-preis { margin-top: 4px; font-weight: 700; }
+
+.km-masse { display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: center; }
+.km-masse figure { position: relative; flex: 1 1 380px; max-width: 480px; margin: 0; }
+.km-masse figure img { display: block; width: 78%; height: auto; margin-left: 14%; }
+.km-masse figure svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.km-masse figcaption { position: absolute; left: 0; top: 46%; padding: 4px 0; background: #ffffff; color: #a84700; font-weight: 700; font-size: 17px; }
+.km-masse > div { flex: 1 1 440px; }
+.km-masse dl { margin: 0; display: grid; gap: 22px; }
+.km-masse dl > div { border-top: 1px solid var(--km-linie); padding-top: 16px; }
+.km-masse dt { font-weight: 700; font-size: 21px; }
+.km-masse dd { margin: 4px 0 0; }
+
+.km-grund { margin-top: 112px; padding: 80px 24px; background: var(--km-flaeche); }
+.km-grund ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 28px 48px; }
+.km-grund h3 { margin: 0 0 4px; font-size: 20px; }
+.km-grund h3 a { text-underline-offset: 4px; }
+.km-grund li p { margin: 0; }
+
+.km-zwei { display: flex; flex-wrap: wrap; gap: 48px 80px; }
+.km-zwei > div { flex: 1 1 440px; }
+.km-ratgeber { display: grid; }
+.km-ratgeber span { border-top: 1px solid var(--km-linie); padding: 18px 0; font-weight: 700; font-size: 21px; line-height: 1.3; }
+.km-ratgeber span:last-child { border-bottom: 1px solid var(--km-linie); }
+
+/* ── Kategorie ──────────────────────────────────────────────────────── */
+
+.km-krumen { display: flex; flex-wrap: wrap; gap: 8px; font-size: 16px; color: var(--km-grau); }
+.km .km-h1-kategorie { margin: 28px 0 14px; font-size: 62px; line-height: 1; }
+.km-kategorie-text { margin: 0; max-width: 700px; font-size: 20px; line-height: 1.45; }
+.km-kategorie-hinweis { margin: 10px 0 0; max-width: 700px; color: var(--km-grau); }
+.km-unterkategorien { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+.km-unterkategorien span { padding: 10px 16px; border-radius: 4px; background: #e6ebf6; font-weight: 500; }
+
+.km-filter { padding: 44px 24px 0; }
+.km-filter-innen { max-width: 1240px; margin: 0 auto; padding-top: 24px; border-top: 1px solid var(--km-linie); }
+.km-filter-klappe { display: none; width: 100%; min-height: 50px; margin-bottom: 20px; align-items: center; justify-content: center; border: 2px solid var(--km-tinte); border-radius: 4px; background: #ffffff; color: var(--km-tinte); font: inherit; font-weight: 700; cursor: pointer; }
+.km-filter-gruppen { display: flex; flex-wrap: wrap; gap: 20px 36px; align-items: flex-end; }
+.km fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.km legend { padding: 0; font-weight: 700; }
+.km-filter-gruppen legend { font-size: 16px; margin-bottom: 8px; }
+.km-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.km-chip { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--km-linie-dunkel); border-radius: 4px; background: #ffffff; color: var(--km-tinte); font: inherit; font-size: 16px; cursor: pointer; }
+.km-chip[aria-pressed='true'] { border-color: var(--km-tinte); background: var(--km-tinte); color: #ffffff; }
+.km-sortieren { display: grid; gap: 8px; font-weight: 700; font-size: 16px; }
+.km-sortieren select { min-height: 44px; padding: 0 12px; border: 1.5px solid var(--km-linie-dunkel); border-radius: 4px; background: #ffffff; color: var(--km-tinte); font: inherit; font-weight: 400; }
+.km-stand { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; }
+.km-stand-treffer { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.km-stand h2 { margin: 0; font-size: 22px; font-weight: 700; }
+.km-aktiver-filter { min-height: 44px; padding: 0 14px; border: 0; border-radius: 4px; background: var(--km-tinte); color: #ffffff; font: inherit; font-size: 16px; cursor: pointer; }
+.km .km-vergleichskatze { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.km-vergleichskatze legend { float: left; margin-right: 10px; font-size: 16px; }
+.km-produkte { margin-top: 20px; }
+.km-leer { max-width: 1240px; margin: 24px auto; padding: 0 24px; }
+
+.km-beratung { display: flex; flex-wrap: wrap; gap: 32px 80px; }
+.km-beratung > div:first-child { flex: 1 1 320px; }
+.km-beratung > div:first-child p { margin: 0 0 20px; }
+.km-beratung > div:last-child { flex: 2 1 560px; }
+.km-beratung > div:last-child > div { border-top: 1px solid var(--km-linie); padding: 20px 0 24px; }
+.km-beratung > div:last-child > div:last-child { border-bottom: 1px solid var(--km-linie); }
+.km-beratung h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.3; }
+.km-beratung h3 + p { margin: 0; max-width: 680px; }
+
+.km-passt-auch { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; }
+.km-passt-auch a { color: var(--km-tinte); text-decoration: none; }
+.km-passt-auch strong { display: block; margin-top: 12px; font-size: 20px; }
+
+/* ── Produktseite ───────────────────────────────────────────────────── */
+
+.km-produkt { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start; }
+.km-galerie { flex: 1.25 1 340px; min-width: 0; }
+.km-kauf { flex: 1 1 340px; min-width: 0; }
+.km-buehne { --s: 3.1px; position: relative; height: 760px; overflow: hidden; background: var(--km-putz); }
+.km-buehne-foto { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.km-buehne-wand {
+  --kante: calc(var(--s) * 140 + 32px);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    var(--km-boden) 0 54px,
+    var(--km-leiste) 54px 68px,
+    var(--km-wand) 68px var(--kante),
+    var(--km-putz) var(--kante) calc(var(--kante) + 9px),
+    var(--km-wand) calc(var(--kante) + 9px) calc(var(--kante) + 14px),
+    var(--km-putz) calc(var(--kante) + 14px));
+}
+.km-buehne-wand img { position: absolute; left: 54%; bottom: calc(26px - var(--s) * 12); transform: translateX(-50%); width: auto; max-width: none; height: calc(var(--s) * var(--bild)); }
+.km-buehne-wand .km-katze { left: 4%; bottom: 68px; opacity: 1; }
+.km-buehne-marke { position: absolute; right: 5%; bottom: calc(var(--s) * var(--hoehe) + 26px); width: 78px; padding-bottom: 6px; border-bottom: 2px solid currentColor; font-weight: 700; line-height: 1; text-align: right; }
+.km-vorschaubilder { margin-top: 10px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.km-vorschaubilder button { padding: 0; border: 3px solid var(--km-putz); background: var(--km-putz); aspect-ratio: 1; overflow: hidden; cursor: pointer; }
+.km-vorschaubilder button[aria-pressed='true'] { border-color: var(--km-tinte); }
+.km-vorschaubilder img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.km-vorschaubilder .km-ganz { object-fit: contain; }
+
+.km .km-h1-produkt { margin: 0 0 12px; font-size: 52px; line-height: 1; text-wrap: balance; }
+.km-produkt-text { margin: 0 0 14px; font-size: 20px; line-height: 1.45; }
+.km-bewertungslink { margin: 0 0 18px; }
+.km-bewertungslink a { color: var(--km-grau); text-underline-offset: 4px; }
+.km-preis { margin: 0; display: flex; align-items: baseline; gap: 12px; }
+.km-preis span:first-child { font-family: var(--km-titel), 'Arial Narrow', sans-serif; font-weight: 800; font-size: 44px; line-height: 1; }
+.km-preis span:last-child { color: var(--km-grau); font-size: 16px; }
+.km .km-hoehen { margin-top: 26px; }
+.km .km-farben { margin-top: 22px; }
+.km-hoehen legend, .km-farben legend { margin-bottom: 10px; }
+.km-hoehen div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.km-hoehen button { padding: 12px 14px; border: 2px solid var(--km-linie); border-radius: 4px; background: #ffffff; color: var(--km-tinte); font: inherit; text-align: left; cursor: pointer; }
+.km-hoehen button[aria-pressed='true'] { border-color: var(--km-tinte); background: var(--km-flaeche); }
+.km-hoehen strong { display: block; font-size: 20px; line-height: 1.2; }
+.km-hoehen span { font-size: 16px; color: var(--km-grau); }
+.km-farben div { display: flex; gap: 10px; }
+.km-farben button { width: 52px; height: 52px; padding: 3px; border: 3px solid var(--km-linie); border-radius: 4px; background: #ffffff; cursor: pointer; }
+.km-farben button[aria-pressed='true'] { border-color: var(--km-tinte); }
+.km-farben span { display: block; width: 100%; height: 100%; }
+.km-regler { margin-top: 26px; padding: 18px 20px 20px; background: var(--km-flaeche); }
+.km-regler label { display: flex; justify-content: space-between; font-weight: 700; }
+.km-regler input { width: 100%; height: 32px; margin: 6px 0; accent-color: var(--km-link); }
+.km-regler p { margin: 0; min-height: 54px; }
+.km-kaufknopf { margin-top: 22px; width: 100%; min-height: 58px; border: 0; border-radius: 4px; background: var(--km-orange); color: var(--km-tinte); font: inherit; font-weight: 700; font-size: 20px; cursor: pointer; }
+.km-kaufhinweis { margin: 10px 0 0; min-height: 27px; font-weight: 700; }
+.km-zusagen { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+
+.km-eignung { display: flex; flex-wrap: wrap; gap: 32px 80px; }
+.km-eignung > div:first-child { flex: 1 1 380px; }
+.km-eignung > div:last-child { flex: 1.3 1 480px; min-width: 0; }
+.km-eignung p { margin: 0 0 14px; }
+.km-eignung p:last-child { margin-bottom: 0; }
+
+.km-material { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px 24px; }
+.km-material img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
+.km-material h3 { margin: 16px 0 4px; font-size: 22px; }
+.km-material p { margin: 0; }
+
+.km-zwei-karlo > div:first-child { flex: 1.2 1 440px; }
+.km-zwei-karlo > div:last-child { flex: 1 1 340px; }
+.km-bewertungen { padding: 24px; background: var(--km-flaeche); }
+.km-bewertungen p { margin: 0 0 16px; }
+.km-bewertungen p:first-child { margin-bottom: 12px; font-weight: 700; font-size: 21px; }
+.km-aehnlich-kopf { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+.km-kaufleiste { display: none; position: sticky; bottom: 0; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; padding: 10px 16px; background: #ffffff; border-top: 1px solid var(--km-linie); }
+.km-kaufleiste p { flex: 1 0 100%; margin: 0; font-weight: 700; font-size: 15px; line-height: 1.3; }
+.km-kaufleiste > span { line-height: 1.2; }
+.km-kaufleiste strong { font-size: 20px; }
+.km-kaufleiste span span { font-size: 15px; color: var(--km-grau); }
+.km-kaufleiste button { flex: 1; max-width: 230px; min-height: 50px; border: 0; border-radius: 4px; background: var(--km-orange); color: var(--km-tinte); font: inherit; font-weight: 700; cursor: pointer; }
+
+/* ── Kleinere Bildschirme ───────────────────────────────────────────── */
+
+/* Bis hier reicht die blaue Wand im Titelbild zu hoch: Text darüber statt darauf. */
+@media (max-width: 1279px) {
+  .km-hero-text { position: static; width: auto; padding: 36px 24px 30px; }
+}
+@media (max-width: 1119px) {
+  .km-nav { display: none; }
+  .km-menue { display: block; }
+}
+@media (max-width: 1080px) {
+  .km-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .km { --s: 1.58px; }
+  .km h1, .km .km-h1-kategorie { font-size: 44px; }
+  .km .km-h1-produkt { font-size: 42px; }
+  .km-h2 { font-size: 32px; }
+
+  .km-abstand-88, .km-abstand-96, .km-abstand-104, .km-abstand-112 { padding-top: 64px; }
+
+  .km-hero-text { padding: 28px 20px 24px; }
+  .km-hero-bild { height: 370px; object-position: 100% 50%; }
+  .km-gewichte-raster { row-gap: 28px; padding-top: 88px; }
+  .km-gewicht { flex-direction: row; align-items: flex-end; gap: 18px; }
+  .km-gewicht svg { flex: none; width: 104px; height: 132px; }
+  .km-gewicht h3 { margin-top: 0; }
+  .km-bereiche { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; row-gap: 26px; }
+  .km-grund { margin-top: 56px; padding-top: 52px; padding-bottom: 52px; }
+  .km-grund ul { row-gap: 20px; }
+
+  .km-filter-klappe { display: flex; }
+  .km-filter-gruppen { display: none; }
+  .km-filter-gruppen.km-offen { display: flex; }
+  .km-vergleichskatze legend { float: none; width: 100%; margin-bottom: 8px; }
+  .km-karte-info { padding: 12px 14px 0; font-size: 15px; }
+
+  .km-buehne { --s: 1.95px; height: 480px; }
+  .km-kaufleiste { display: flex; }
+
+  .km-fuss { margin-top: 64px; padding-top: 44px; }
+  .km-fuss-spalten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+}

@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Probleme from './Probleme'
 import KiSektion from './KiSektion'
+import BeispielShop from './BeispielShop'
 import UeberMich from './UeberMich'
 import Preise from './Preise'
 import Rechner from './Rechner'
@@ -35,6 +36,7 @@ const ECKDATEN = [
 
 /* Footer-Spalte „Auf dieser Seite“ mit den Sektionen der Shopify-Seite */
 const SPRUNGMARKEN = [
+  { href: '#beispiel-shop', text: 'Beispiel-Shop' },
   { href: '#ueber-mich', text: 'Über mich' },
   { href: '#preise', text: 'Preise' },
   { href: '#rechner', text: 'Rechner' },
@@ -108,6 +110,7 @@ export default function ShopifySeite() {
 
         <Probleme />
         <KiSektion />
+        <BeispielShop />
         <UeberMich />
         <Preise />
         <Rechner />

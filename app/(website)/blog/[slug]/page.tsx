@@ -317,7 +317,7 @@ export default async function BlogPost({ params }: Props) {
       <Lesefortschritt />
 
       <footer>
-        <p className="foot-copy">© 2026 Timm Schurig · SEO & Webdesign Freelancer · Langenfeld</p>
+        <p className="foot-copy">© {new Date().getFullYear()} Timm Schurig · SEO & Webdesign Freelancer · Langenfeld</p>
         <div className="foot-links">
           <Link href="/impressum">Impressum</Link>
           <Link href="/datenschutz">Datenschutz</Link>

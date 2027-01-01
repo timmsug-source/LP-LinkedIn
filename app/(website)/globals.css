@@ -371,7 +371,13 @@ footer {
 .post-breadcrumb { margin-bottom: 20px; }
 .post-breadcrumb a { font-size: .8rem; color: var(--sub); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: color .2s; }
 .post-breadcrumb a:hover { color: var(--text); }
-.post-title { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; margin: 12px 0 18px; }
+.post-title { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; margin: 12px 0 18px; overflow-wrap: break-word; }
+/* „Suchmaschinenoptimierung" ist breiter als ein Handybildschirm. Getrennt
+   werden nur sehr lange Wörter, sonst stünde dort auch „for-dern".
+   Die -webkit-Angaben sind für Safari. */
+@media (max-width: 600px) {
+  .post-title { hyphens: auto; hyphenate-limit-chars: 18 8 8; -webkit-hyphenate-limit-before: 8; -webkit-hyphenate-limit-after: 8; }
+}
 .post-excerpt { font-size: 1.05rem; color: var(--sub); line-height: 1.75; margin-bottom: 20px; }
 .post-author { display: flex; align-items: center; gap: 10px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
 .post-author-img { position: relative; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: radial-gradient(circle at 50% 40%, rgba(var(--acc-rgb), .55), rgba(var(--acc-rgb), 0) 70%), var(--bg); }

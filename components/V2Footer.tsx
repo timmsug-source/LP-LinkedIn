@@ -61,7 +61,7 @@ export default function V2Footer({
         </div>
 
         <div className="v2-fu-unten">
-          <p>© 2026 Timm Schurig · SEO &amp; Webdesign Freelancer · Langenfeld</p>
+          <p>© {new Date().getFullYear()} Timm Schurig · SEO &amp; Webdesign Freelancer · Langenfeld</p>
           <div className="v2-fu-recht">
             <Link href="/impressum">Impressum</Link>
             <Link href="/datenschutz">Datenschutz</Link>

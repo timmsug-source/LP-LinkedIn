@@ -375,3 +375,10 @@
   .km-fuss { margin-top: 64px; padding-top: 44px; }
   .km-fuss-spalten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
 }
+
+/* Galerie einspaltig und breiter als auf dem Handy: Die Bühne wächst mit der
+   Breite mit, sonst wäre vom Kratzbaum nur die untere Hälfte zu sehen.
+   Ab 784px stehen Galerie und Kaufbereich nebeneinander. */
+@media (min-width: 500px) and (max-width: 783px) {
+  .km-buehne { --s: .42vw; height: 104vw; }
+}

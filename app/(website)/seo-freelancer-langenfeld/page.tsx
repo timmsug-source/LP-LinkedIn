@@ -615,6 +615,29 @@ export default function SeoFreelancerLangenfeld() {
               <span className="v2-um-mini">15+ Bewertungen</span>
             </div>
           </div>
+
+          {/* Anschrift sichtbar auf der Seite, nicht nur in den strukturierten
+              Daten: Das Impressum ist noindex, hier soll Google sie finden.
+              Schreibweise wie im Impressum und im Google-Unternehmensprofil,
+              Orte wie in areaServed. */}
+          <div className="v2-um-ort">
+            <div>
+              <h3>Adresse</h3>
+              <address>
+                Timm Schurig<br />
+                Zum Galkhausener Bach 72<br />
+                40764 Langenfeld (Rheinland)
+              </address>
+            </div>
+            <div>
+              <h3>Einzugsgebiet</h3>
+              <p>
+                Termine vor Ort sind in Langenfeld, Monheim am Rhein, Hilden, Leverkusen,
+                Solingen, Düsseldorf und Köln möglich. Remote arbeite ich im ganzen
+                deutschsprachigen Raum.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

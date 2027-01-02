@@ -22,7 +22,7 @@ export const revalidate = 3600
  */
 const LAST_UPDATED = {
   home: '2026-12-25',
-  seoFreelancerLangenfeld: '2026-12-25',
+  seoFreelancerLangenfeld: '2027-01-02',
   // Gleiches Datum wie STAND in app/(website)/geo-freelancer/page.tsx
   geoFreelancer: '2026-12-25',
   // Gleiches Datum wie STAND in app/(website)/preise/page.tsx

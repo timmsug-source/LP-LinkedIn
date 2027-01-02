@@ -241,7 +241,7 @@ const FAQ = [
   {
     q: 'Was kostet ein SEO Freelancer in Langenfeld?',
     a: 'Meine laufende Betreuung startet bei 390 € im Monat. Freelancer liegen generell etwa 30–50 % unter Agenturpreisen, weil weniger Overhead anfällt.',
-    link: { href: '/blog/was-kostet-seo', text: 'Ausführliche Einordnung: Was kostet SEO' },
+    link: { href: '/preise', text: 'Alle Preise im Überblick' },
   },
   {
     q: 'Arbeitest du nur mit Unternehmen aus Langenfeld?',

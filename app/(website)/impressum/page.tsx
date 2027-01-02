@@ -5,8 +5,10 @@ export const metadata: Metadata = {
   title: 'Impressum · Timm Schurig, SEO & Webdesign Langenfeld',
   description: 'Impressum von Timm Schurig – SEO & Webdesign Freelancer aus Langenfeld (Rheinland). Angaben gemäß § 5 DDG.',
   alternates: { canonical: 'https://www.timmschurig.com/impressum' },
-  // Bewusst indexierbar: Google nutzt die Impressumsdaten (Name, Adresse)
-  // als Bestätigung der lokalen Identität. Erbt index/follow vom Root-Layout.
+  // noindex: Das Impressum stand bei „seo langenfeld“ vor der eigentlichen
+  // Langenfeld-Seite (Search Console, Januar 2027). Daher auch nicht in der
+  // Sitemap. Links darf Google weiter folgen.
+  robots: { index: false, follow: true },
 }
 
 export default function Impressum() {

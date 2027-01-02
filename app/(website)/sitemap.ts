@@ -27,7 +27,6 @@ const LAST_UPDATED = {
   geoFreelancer: '2026-12-25',
   // Gleiches Datum wie STAND in app/(website)/preise/page.tsx
   preise: '2026-12-12',
-  impressum: '2026-10-01',
 } as const
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -73,12 +72,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     ...blogEntries,
-    {
-      url: `${BASE_URL}/impressum`,
-      lastModified: LAST_UPDATED.impressum,
-      changeFrequency: 'yearly',
-      priority: 0.2,
-    },
-    // /datenschutz ist noindex und bleibt bewusst aus der Sitemap
+    // /impressum und /datenschutz sind noindex und bleiben bewusst aus der Sitemap
   ]
 }
